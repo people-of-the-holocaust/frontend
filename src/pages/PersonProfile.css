@@ -1,0 +1,20 @@
+.person-main { min-height: 70vh; }
+.person-breadcrumb { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; font-size: 14px; margin-bottom: 30px; }
+.person-breadcrumb a:hover, .person-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.person-eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #71634f; margin-bottom: 8px; }
+.person-heading h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.15; overflow-wrap: anywhere; }
+.person-facts { margin-top: 24px; padding: 12px 20px; background: #e8dfce80; border: 1px solid #d7cbb7; max-width: 720px; }
+.person-facts > div { display: grid; grid-template-columns: minmax(140px, 1fr) 2fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid #d7cbb7; }
+.person-facts > div:last-child { border-bottom: 0; }
+.person-facts dt { font-size: 14px; color: #62594b; }
+.person-facts dd { overflow-wrap: anywhere; }
+.person-section { margin-top: 36px; }
+.person-section h2 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+.person-record-note { font-size: 14px; color: #716653; margin-bottom: 18px; }
+.person-activities { list-style: none; }
+.person-activities li { border-top: 1px solid #d7cbb7; padding: 18px 0; line-height: 1.65; }
+.person-back { display: inline-block; margin-top: 28px; font-size: 14px; }
+@media (max-width: 420px) {
+  .person-facts { padding: 8px 14px; }
+  .person-facts > div { grid-template-columns: 1fr; gap: 4px; }
+}
