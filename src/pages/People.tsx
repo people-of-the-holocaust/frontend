@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Navbar from "../components/Navbar";
+import BackToTop from "../components/BackToTop";
 import PeopleList from "../components/PeopleList";
 import { loadCSV } from "../data/loaders";
 import type { PersonRecord } from "../data/types";
@@ -158,6 +159,7 @@ export default function People() {
         )}
 
       </main>
+      <BackToTop targetId="people-main" />
     </div>
   );
 }

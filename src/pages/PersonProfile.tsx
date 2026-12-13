@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import BackToTop from "../components/BackToTop";
 import { loadCSV } from "../data/loaders";
 import { buildActivityIndex } from "../data/indexes";
 import type { ActivityRecord, PersonRecord } from "../data/types";
@@ -152,6 +153,7 @@ export default function PersonProfile() {
           </article>
         )}
       </main>
+      <BackToTop targetId="person-main" />
     </div>
   );
 }
