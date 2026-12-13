@@ -5,17 +5,35 @@ import type { PlaceRecord } from "../data/types";
 type PlaceListProps = {
   places: PlaceRecord[];
   onSelect: (place: PlaceRecord) => void;
+  selectedId?: string;
 };
 
-export default function PlaceList({ places, onSelect }: PlaceListProps) {
+export default function PlaceList({
+  places,
+  onSelect,
+  selectedId,
+}: PlaceListProps) {
   return (
-    <div>
-      {places.map((place, index) => (
-        <div key={index} className="record" onClick={() => onSelect(place)}>
-          <div className="record-title">{place.Name}</div>
-        </div>
+    <ul className="places-list">
+      {places.map((place) => (
+        <li key={place.LID}>
+          <button
+            type="button"
+            className={`places-record${selectedId === place.LID ? " is-selected" : ""}`}
+            aria-pressed={selectedId === place.LID}
+            onClick={() => onSelect(place)}
+          >
+            <span className="places-record-name">{place.Name}</span>
+            {place.Type && (
+              <span className="places-record-meta">{place.Type}</span>
+            )}
+            <span className="places-record-arrow" aria-hidden="true">
+              {" "}
+              →{" "}
+            </span>
+          </button>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
-

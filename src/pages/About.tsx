@@ -151,25 +151,6 @@ export default function About() {
               Museum research resources <span aria-hidden="true">→</span>
             </a>
           </section>
-
-          <section aria-labelledby="about-corrections-title">
-            <h2 id="about-corrections-title">Corrections &amp; feedback</h2>
-            <p>
-              If you notice a possible error, please report it through the
-              project’s GitHub issue tracker. Include the affected record(s),
-              the proposed correction, and a supporting source if available.
-            </p>
-            <p>
-              Reports are public. Please do not include private or sensitive
-              information.
-            </p>
-            <a
-              className="about-text-link"
-              href="https://github.com/people-of-the-holocaust/frontend/issues"
-            >
-              Report an issue <span aria-hidden="true">→</span>
-            </a>
-          </section>
         </div>
       </main>
     </div>
