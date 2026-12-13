@@ -156,7 +156,7 @@ describe("People", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("paginates records and resets the page when searching", async () => {
+  it("shows all records without pagination and filters them when searching", async () => {
     const rows = Array.from({ length: 13 }, (_, index) => {
       const number = String(index + 1).padStart(2, "0");
       return `${index + 1},Person${number},Example,Vienna,Archive`;
@@ -168,35 +168,22 @@ describe("People", () => {
     renderPeople();
     await waitForPeople(13);
 
-    expect(personLinks()).toHaveLength(12);
-    expect(screen.getByText("Page 1 of 2")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /Previous/ }),
-    ).toBeDisabled();
-
-    await user.click(screen.getByRole("button", { name: /Next/ }));
-
-    expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
-    expect(personLinks()).toHaveLength(1);
-    expect(personLinks()[0]).toHaveTextContent("Person13 Example");
-    expect(
-      screen.getByRole("button", { name: /Next/ }),
-    ).toBeDisabled();
-
-    await user.click(
-      screen.getByRole("button", { name: /Previous/ }),
-    );
-
-    expect(screen.getByText("Page 1 of 2")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: /Next/ }));
-    await user.type(searchInput(), "Person01");
-
-    expect(personLinks()).toHaveLength(1);
-    expect(personLinks()[0]).toHaveTextContent("Person01 Example");
+    expect(personLinks()).toHaveLength(13);
+    expect(personLinks()[12]).toHaveTextContent("Person13 Example");
     expect(
       screen.queryByRole("navigation", { name: "People results pages" }),
     ).not.toBeInTheDocument();
+
+    await user.type(searchInput(), "Person13");
+
+    await waitForPeople(1);
+    expect(personLinks()).toHaveLength(1);
+    expect(personLinks()[0]).toHaveTextContent("Person13 Example");
+
+    await user.clear(searchInput());
+
+    await waitForPeople(13);
+    expect(personLinks()).toHaveLength(13);
   });
 
   it("shows an error when fetching fails", async () => {
