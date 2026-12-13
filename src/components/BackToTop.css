@@ -1,0 +1,19 @@
+.back-to-top {
+  position: fixed;
+  right: max(52px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 4;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #9b835c;
+  border-radius: 3px;
+  background: var(--home-paper);
+  color: var(--home-ink);
+  box-shadow: 0 3px 12px #57472d26;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.back-to-top:hover { background: #ede5d6; }
+.people-page .people-main { padding-bottom: 96px; }
