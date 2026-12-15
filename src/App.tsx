@@ -6,6 +6,10 @@ import Places from "./pages/Places";
 import About from "./pages/About";
 import Footer from "./components/Footer";
 
+/**
+ * Defines the site's hash-based routes and shared footer.
+ * Hash routing allows static hosting without server-side route rewrites.
+ */
 export default function App() {
   return (
     <HashRouter>

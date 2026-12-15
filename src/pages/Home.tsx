@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import MapView from "../components/MapView";
 import heroImage from "../assets/heroImage.jpg";
 
+/** Introduces the project and embeds the map with its default JSON dataset. */
 export default function Home() {
   return (
     <>

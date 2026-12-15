@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
+/** Shared project information and historical source attribution below all routes. */
 export default function Footer() {
   return (
     <footer className="site-footer">

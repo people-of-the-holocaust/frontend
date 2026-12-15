@@ -1,0 +1,16 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "People of the Holocaust — Developer Documentation",
+  "entryPoints": ["src/App.tsx", "src/data", "src/components", "src/pages"],
+  "entryPointStrategy": "expand",
+  "tsconfig": "tsconfig.json",
+  "out": "docs",
+  "readme": "README.md",
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "validation": {
+    "notExported": true,
+    "invalidLink": true
+  },
+  "treatWarningsAsErrors": true
+}

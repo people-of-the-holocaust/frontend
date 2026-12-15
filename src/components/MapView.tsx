@@ -6,18 +6,24 @@ import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 import type { MapDataResponse, MapRecord, PlaceRecord } from "../data/types";
 
-type MapViewProps = {
+/** Optional controlled records and selection for the Leaflet map. */
+export type MapViewProps = {
+  /** Records to plot; omit to fetch `data/mapdata.json`. An empty array plots none. */
   places?: PlaceRecord[];
+  /** Place to center and zoom on, provided it has valid coordinates. */
   selected?: PlaceRecord | null;
+  /** Called for clicked markers with an `LID`; fallback map records lack one. */
   onSelect?: (place: PlaceRecord) => void;
 };
 
+/** Parses decimal coordinates and rejects nonfinite or out-of-range values. */
 function coordinates(place: MapRecord): L.LatLngTuple | null {
   const lat = Number.parseFloat(place.Latitude || "");
   const lng = Number.parseFloat(place.Longitude || "");
   return Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? [lat, lng] : null;
 }
 
+/** Builds popup DOM using text nodes so dataset values are not interpreted as HTML. */
 function popupContent(place: MapRecord) {
   const content = document.createElement("div");
   content.style.color = "#302b23";
@@ -31,6 +37,14 @@ function popupContent(place: MapRecord) {
   return content;
 }
 
+/**
+ * Displays clustered historical locations on OpenStreetMap tiles.
+ *
+ * @remarks
+ * Can load its own JSON dataset or display caller-provided places. Records
+ * without valid coordinates are skipped. Effects clean up the map, markers,
+ * resize observer, and fallback request when replaced or unmounted.
+ */
 export default function MapView({ places, selected, onSelect }: MapViewProps = {}) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);

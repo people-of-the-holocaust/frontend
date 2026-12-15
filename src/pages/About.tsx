@@ -2,6 +2,7 @@ import Navbar from "../components/Navbar";
 import "./Home.css";
 import "./About.css";
 
+/** Presents project background, collection context, and research guidance. */
 export default function About() {
   return (
     <div className="home-page about-page">

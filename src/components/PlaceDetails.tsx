@@ -1,12 +1,17 @@
-// Function that initializes the activity, location, and camp details when you click on a place entry on the Place page
-
 import type { ActivityRecord, PlaceRecord } from "../data/types";
 
-type PlaceDetailsProps = {
+/** Place and preselected activities for the compact detail view. */
+export type PlaceDetailsProps = {
+  /** Selected place; null displays a selection prompt. */
   place: PlaceRecord | null;
+  /** Activities already matched to this place by the caller. */
   activities: ActivityRecord[];
 };
 
+/**
+ * Displays place metadata and activities.
+ * The current Places page uses the map rather than this detail view.
+ */
 export default function PlaceDetails({ place, activities }: PlaceDetailsProps) {
   if (!place) {
     return <div>Select a place</div>;

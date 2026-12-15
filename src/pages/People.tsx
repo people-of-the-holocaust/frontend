@@ -9,12 +9,17 @@ import "./People.css";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
+/** Groups names by accent-normalized A–Z initial, with other initials under `#`. */
 function firstNameInitial(person: PersonRecord) {
   const initial = (person["First Name"] || "").trim()
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleUpperCase().charAt(0);
   return LETTERS.includes(initial) ? initial : "#";
 }
 
+/**
+ * Loads the people CSV into a searchable, name-sorted directory.
+ * Groups results by first-name initial and tracks the visible alphabet section.
+ */
 export default function People() {
   const [people, setPeople] = useState<PersonRecord[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
