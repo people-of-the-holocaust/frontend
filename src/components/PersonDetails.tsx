@@ -1,12 +1,17 @@
-// Function that initializes the activity details when you click on a person entry on the People page
-
 import type { ActivityRecord, PersonRecord } from "../data/types";
 
-type PersonDetailsProps = {
+/** Person and preselected activities for the compact detail view. */
+export type PersonDetailsProps = {
+  /** Selected person; null displays a selection prompt. */
   person: PersonRecord | null;
+  /** Activities already matched to this person by the caller. */
   activities: ActivityRecord[];
 };
 
+/**
+ * Displays a compact person summary and activities.
+ * The routed profile page uses its own layout instead of this component.
+ */
 export default function PersonDetails({
   person,
   activities,

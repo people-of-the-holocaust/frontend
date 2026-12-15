@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
 import "./BackToTop.css";
 
-type BackToTopProps = {
+/** Focus destination for the back-to-top control. */
+export type BackToTopProps = {
+  /** ID of a focusable page element, typically the main content container. */
   targetId: string;
 };
 
+/**
+ * Shows a return-to-top button after 300 pixels of scrolling.
+ * Restores focus to the target and respects reduced-motion preferences.
+ */
 export default function BackToTop({ targetId }: BackToTopProps) {
   const [visible, setVisible] = useState(false);
 

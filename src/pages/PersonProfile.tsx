@@ -9,6 +9,11 @@ import "./Home.css";
 import "./People.css";
 import "./PersonProfile.css";
 
+/**
+ * Loads a person and their historical activities for `/people/:personId`.
+ * Matches the original person ID from the route, then normalizes it for
+ * activity lookup. Distinguishes loading, fetch failure, and missing records.
+ */
 export default function PersonProfile() {
   const { personId } = useParams();
   const [person, setPerson] = useState<PersonRecord | null>(null);

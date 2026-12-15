@@ -1,13 +1,16 @@
-// Function that creates the individual records for each place in the place_table.csv
-
 import type { PlaceRecord } from "../data/types";
 
-type PlaceListProps = {
+/** Records and controlled selection for the place list. */
+export type PlaceListProps = {
+  /** Already filtered and sorted records; their order is preserved. */
   places: PlaceRecord[];
+  /** Called when a place button is activated. */
   onSelect: (place: PlaceRecord) => void;
+  /** Original `LID` of the place to highlight. */
   selectedId?: string;
 };
 
+/** Displays selectable place buttons with accessible pressed-state feedback. */
 export default function PlaceList({
   places,
   onSelect,

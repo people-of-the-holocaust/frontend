@@ -7,6 +7,11 @@ import type { PlaceRecord } from "../data/types";
 import "./Home.css";
 import "./Places.css";
 
+/**
+ * Loads places and filters them by text, type, and current country.
+ * Shares filtered records and selection between the place list and map;
+ * a selection hidden by the filters is not highlighted or centered.
+ */
 export default function Places() {
   const [places, setPlaces] = useState<PlaceRecord[]>([]);
   const [selected, setSelected] = useState<PlaceRecord | null>(null);

@@ -1,12 +1,13 @@
-// Function that creates the individual records for each person on the people_table.csv
-
 import { Link } from "react-router-dom";
 import type { PersonRecord } from "../data/types";
 
-type PeopleListProps = {
+/** Records to display in the people card grid. */
+export type PeopleListProps = {
+  /** Already filtered and sorted records; their order is preserved. */
   people: PersonRecord[];
 };
 
+/** Renders person cards linking to profiles using each record's original ID. */
 export default function PeopleList({ people }: PeopleListProps) {
   return (
     <div className="people-grid">

@@ -1,10 +1,12 @@
-// Navbar component at the top of each page, buttons to move between pages
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
-type NavbarProps = {
+/** Presentation options for the shared navigation. */
+export type NavbarProps = {
+  /** Uses the branded link layout; omit for the institutional button layout. */
   variant?: "home";
 };
 
+/** Renders site navigation inside the application's router. */
 export default function Navbar({ variant }: NavbarProps) {
   const navigate = useNavigate();
 
